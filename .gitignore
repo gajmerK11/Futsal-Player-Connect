@@ -1,0 +1,22 @@
+# Private notes: never commit
+WORKLOG.md
+LEARNING.md
+SECURITY-LOG.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies (rebuilt by composer / npm)
+vendor/
+node_modules/
+
+# Caches and local tool files
+.phpunit.cache/
+.phpunit.result.cache
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -24,3 +24,11 @@ test('an accepted challenge cannot be accepted again', function() {
     expect(fn () => $challenge->accept('Kalanki FC'))->toThrow(DomainException::class);
     expect($challenge->getAcceptedBy())->toBe('Koteshwor FC');
 });
+
+test('a challenge cannot be posted with an empty team name', function() {
+    expect(fn () => new Challenge(''))->toThrow(InvalidArgumentException::class);
+});
+
+test('a challenge cannot be posted with a spaces-only team name', function() {
+    expect(fn () => new Challenge('   '))->toThrow(InvalidArgumentException::class);
+});

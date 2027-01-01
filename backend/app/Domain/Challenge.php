@@ -8,11 +8,20 @@ class Challenge {
 
     public function __construct(string $teamName)
     {
-        if (trim($teamName) === '') {
+        $teamName = trim($teamName);
+        if ($teamName === '') {
             throw new \InvalidArgumentException('Team name cannot be empty');
         }
 
         $this->teamName = $teamName;
+    }
+
+    private function cleanTeamName(string $teamName) {
+        $teamName = trim($teamName);
+        if ($teamName === '') {
+            throw new \InvalidArgumentException('Team name cannot be empty');
+        }
+        return $teamName;
     }
 
     public function isOpen() {
@@ -32,6 +41,12 @@ class Challenge {
         if (!$this->isOpen()) {
             throw new \DomainException('Challenge already accepted.');
         }
+
+        $acceptedBy = trim($acceptedBy);
+        if ($acceptedBy === '') {
+            throw new \InvalidArgumentException('Team name cannot be empty');
+        }
+
         $this->acceptedBy = $acceptedBy;
         $this->status = ChallengeStatus::Matched;
     }
